@@ -42,6 +42,8 @@ export function createLabels(app) {
       const size = cls ? 14 : 12.5;
       const w = [...name].reduce((s, ch) => s + (WIDE.test(ch) ? size : size * 0.56), 0) + 8;
       const box = { x0: p.x - w / 2, x1: p.x + w / 2, y0: p.y - size - 14, y1: p.y - 4 };
+      // a label off the screen would only use up a place
+      if (box.x1 < 0 || box.x0 > globe.width || box.y0 > globe.height) return;
       if (cls !== 'strong' && boxes.some((b) => b.x0 < box.x1 && b.x1 > box.x0 && b.y0 < box.y1 && b.y1 > box.y0)) return;
       boxes.push(box);
       out.push({ l, name, cls });

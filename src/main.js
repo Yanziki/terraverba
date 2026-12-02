@@ -260,6 +260,8 @@ async function boot() {
     // on a phone, the drawer in front may be pulled down to a strip
     const sheetFront = sheetOn && (!panelOn || app.state.front === 'sheet');
     sheet.classList.toggle('front', isNarrow() && sheetFront);
+    // a language picked in the full-screen tree opens beside it, not over its buttons
+    sheet.classList.toggle('beside-panel', panelOn && !isNarrow());
     const front = sheetFront ? sheet : panelOn ? $('#panel') : null;
     const strip = isNarrow() && front?.dataset.snap === 'peek';
     if (isNarrow()) {
